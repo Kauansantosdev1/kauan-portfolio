@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 import type { Project } from "../data/projects";
-import { buttonClass } from "./ButtonLink";
+import ButtonLink, { buttonClass } from "./ButtonLink";
 import ProjectVisual from "./ProjectVisual";
 
 export type DialogMode = "preview" | "details";
@@ -112,9 +112,16 @@ export default function ProjectDialog({ project, initialMode, onClose }: Project
                   {project.kind} · {project.category}
                 </p>
               </div>
-              <button type="button" onClick={() => setMode("details")} className={buttonClass("ghost", "min-h-11")}>
-                Ver detalhes
-              </button>
+              <div className="flex flex-wrap gap-3">
+                {project.url ? (
+                  <ButtonLink href={project.url} external className="min-h-11">
+                    Abrir site
+                  </ButtonLink>
+                ) : null}
+                <button type="button" onClick={() => setMode("details")} className={buttonClass("ghost", "min-h-11")}>
+                  Ver detalhes
+                </button>
+              </div>
             </div>
           </div>
         ) : (
@@ -153,9 +160,15 @@ export default function ProjectDialog({ project, initialMode, onClose }: Project
               </p>
 
               <div className="mt-6 flex flex-wrap gap-3">
-                <button type="button" onClick={() => setMode("preview")} className={buttonClass("primary", "min-h-11")}>
-                  Ver prévia
-                </button>
+                {project.url ? (
+                  <ButtonLink href={project.url} external className="min-h-11">
+                    Abrir site
+                  </ButtonLink>
+                ) : (
+                  <button type="button" onClick={() => setMode("preview")} className={buttonClass("primary", "min-h-11")}>
+                    Ver prévia
+                  </button>
+                )}
                 <a href="#contato" onClick={onClose} className={buttonClass("ghost", "min-h-11")}>
                   Quero algo parecido
                 </a>

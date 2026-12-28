@@ -1,0 +1,66 @@
+@config "./tailwind.config.ts";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-mist font-sans text-navy antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid #2f6fed;
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: #f1dfb8;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center rounded px-6 py-3 text-base font-semibold transition-colors;
+  }
+
+  .btn-navy {
+    @apply bg-navy text-white hover:bg-navy-soft;
+  }
+
+  .btn-manila {
+    @apply bg-manila text-navy hover:bg-manila-light;
+  }
+
+  .field {
+    @apply w-full rounded border border-slate/60 bg-white px-4 py-3 text-base text-navy;
+  }
+}

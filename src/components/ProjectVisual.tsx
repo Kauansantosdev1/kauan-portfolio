@@ -4,10 +4,8 @@ import { cn } from "../utils/cn";
 import ScaledMockup from "./ScaledMockup";
 import AppMockup from "./mockups/AppMockup";
 import LandingMockup from "./mockups/LandingMockup";
-import LawFirmMockup from "./mockups/LawFirmMockup";
 
 const MOCKUPS: Record<MockupKey, ComponentType> = {
-  law: LawFirmMockup,
   app: AppMockup,
   landing: LandingMockup,
 };

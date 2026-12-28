@@ -1,7 +1,7 @@
 export type ProjectKind = "Projeto conceito" | "Demonstração" | "Estudo de interface";
 
 /** Qual mockup desenhado em código representa o projeto (usado enquanto não há screenshot real). */
-export type MockupKey = "law" | "app" | "landing";
+export type MockupKey = "app" | "landing";
 
 export type Project = {
   id: string;
@@ -26,7 +26,8 @@ export type Project = {
 /**
  * Os três projetos abaixo são conceitos e demonstrações. Nenhum é trabalho de cliente.
  *
- * Quando um projeto tiver screenshot ou site publicado, basta adicionar `image` e/ou `url`:
+ * Quando um projeto tiver screenshot ou site publicado, basta adicionar `image` e/ou `url`
+ * (o Advocacia Premium é um site navegável deste próprio repositório: src/demos/advocacia):
  *
  * import capa from "../assets/advocacia.jpg";
  * { ...projeto, image: capa, url: "https://..." }
@@ -38,10 +39,11 @@ export const projects: Project[] = [
     category: "Site Institucional",
     kind: "Projeto conceito",
     description:
-      "Conceito de site moderno para escritório de advocacia, desenvolvido com foco em credibilidade, apresentação dos serviços e geração de contatos.",
+      "Site conceito navegável para um escritório de advocacia fictício. O visitante escolhe a sua situação, vê os documentos que precisa separar e segue para o contato.",
     tags: ["React", "TypeScript", "Tailwind"],
     focus: ["Credibilidade", "Apresentação dos serviços", "Geração de contatos"],
-    mockup: "law",
+    image: "/projetos/advocacia-premium/capa.jpg",
+    url: "/projetos/advocacia-premium/",
   },
   {
     id: "fivem-optimizer",
