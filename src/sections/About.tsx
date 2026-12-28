@@ -37,7 +37,7 @@ export default function About() {
                 height={900}
                 loading="lazy"
                 decoding="async"
-                className="absolute -bottom-6 -right-10 h-[112%] w-auto max-w-none sm:right-0"
+                className="absolute -bottom-6 -right-24 h-[112%] min-[380px]:-right-10 w-auto max-w-none sm:right-0"
               />
               <p className="absolute bottom-5 left-5 max-w-[9ch] font-display text-2xl font-semibold leading-tight sm:bottom-7 sm:left-7 sm:text-4xl">
                 Evoluindo a cada projeto.
