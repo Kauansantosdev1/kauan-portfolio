@@ -1,98 +1,112 @@
-import colorUrl from "./kauan.webp";
-import reliefUrl from "./kauan-relevo.png";
+import meshUrl from "./kauan-malha.bin?url";
+import textureUrl from "./kauan-textura.webp";
 
-/** Tamanho da arte, em pixels. As medidas do rosto abaixo usam a mesma escala. */
-const ART = { width: 632, height: 926 };
-export const PORTRAIT_RATIO = ART.width / ART.height;
-
-const COLUMNS = 158;
-const ROWS = 230;
+/** Trecho do modelo que cabe na altura do canvas, em metros. */
+const VIEW = { center: 1.4, span: 1.06 };
 
 const VERTEX = `#version 300 es
+in vec4 position;
+in vec3 normal;
 in vec2 uv;
-uniform sampler2D relief;
-uniform vec2 look;
-uniform float breath, fit;
+uniform vec2 look, fit;
+uniform float breath, spin;
 out vec2 vUv;
-const vec2 art = vec2(${ART.width}., ${ART.height}.);
+out vec3 vNormal, vView, vRest;
+flat out float vFrame;
 
-vec3 turn(vec3 p, vec3 pivot, float yaw, float pitch, float roll) {
-  p -= pivot;
-  float c = cos(roll), s = sin(roll);
-  p.xy = vec2(c * p.x - s * p.y, s * p.x + c * p.y);
-  c = cos(pitch); s = sin(pitch);
-  p.yz = vec2(c * p.y - s * p.z, s * p.y + c * p.z);
-  c = cos(yaw); s = sin(yaw);
-  p.xz = vec2(c * p.x + s * p.z, c * p.z - s * p.x);
-  return p + pivot;
+mat3 turn(float yaw, float pitch, float roll) {
+  float a = cos(yaw), b = sin(yaw), c = cos(pitch), d = sin(pitch), e = cos(roll), f = sin(roll);
+  return mat3(a, 0., -b, 0., 1., 0., b, 0., a) * mat3(1., 0., 0., 0., c, d, 0., -d, c) * mat3(e, f, 0., -f, e, 0., 0., 0., 1.);
 }
 
 void main() {
   vUv = uv;
-  float depth = textureLod(relief, uv, 0.).r * 210. - 130.;
-  vec3 p = vec3(uv * art, depth);
-  // A cabeça gira a partir do pescoço; o peso evita qualquer emenda.
-  float head = 1. - smoothstep(225., 350., p.y);
-  float chest = smoothstep(930., 420., p.y);
-  p = turn(p, vec3(306., 262., -45.), look.x * .19 * head, -look.y * .09 * head, look.x * .02 * head);
-  p.y -= breath * (2.4 * chest + 1.2 * head);
-  p.x += (p.x - 306.) * breath * .006 * chest * (1. - head);
-  p = turn(p, vec3(306., 620., -60.), look.x * .15, 0., 0.);
-  float w = 1. - p.z / 2600.;
-  vec2 ndc = vec2(p.x - art.x * .5, art.y * .5 - p.y) / art.y * 2.;
-  // Aproxima a partir da base, para a cintura ficar presa ao rodapé.
-  ndc = vec2(ndc.x, ndc.y + 1.);
-  gl_Position = vec4(ndc.x * fit, ndc.y - w, -p.z / 600. * w, w);
+  vFrame = position.w;
+  vec3 p = position.xyz / 16000.;
+  vRest = p;
+  // A cabeça gira a partir do pescoço. O queixo (à frente) acompanha inteiro; o capuz (atrás) fica parado.
+  float head = smoothstep(1.26, 1.42, p.y + clamp((p.z - .04) * .8, -.08, .13));
+  float chest = smoothstep(.9, 1.2, p.y) * (1. - head);
+  vec3 pivot = vec3(0., 1.36, .0);
+  mat3 r = turn(look.x * .42 * head, look.y * .2 * head, -look.x * .04 * head);
+  p = r * (p - pivot) + pivot;
+  vec3 n = r * normal;
+  p.y += breath * .0035 * (chest + head);
+  p.z += breath * .004 * chest;
+  r = turn(look.x * .2 + spin, 0., 0.);
+  p = r * p;
+  vNormal = r * n;
+  float distance = 4.2;
+  vView = vec3(0., ${VIEW.center}, distance) - p;
+  float w = (distance - p.z) / distance;
+  gl_Position = vec4(p.x * fit.x, (p.y - ${VIEW.center}) * fit.y, -p.z * .5 * w, w);
 }`;
 
 const FRAGMENT = `#version 300 es
 precision highp float;
 in vec2 vUv;
+in vec3 vNormal, vView, vRest;
+flat in float vFrame;
 uniform sampler2D color;
 uniform float blink;
 out vec4 result;
-const vec2 art = vec2(${ART.width}., ${ART.height}.);
 
 void main() {
-  vec4 c = texture(color, vUv);
-  vec2 p = vUv * art;
-  // Pálpebras: pele puxada de baixo do olho, com a linha dos cílios na borda.
-  for (int i = 0; i < 2; i++) {
-    vec2 eye = i == 0 ? vec2(279., 156.) : vec2(347., 158.);
-    vec2 q = (p - eye) / vec2(19., 9.5);
-    float lid = mix(-1.15, .75, blink);
-    float inside = smoothstep(1., .82, dot(q, q)) * smoothstep(lid + .12, lid - .05, q.y - q.x * q.x * -.25) * step(.01, blink);
-    vec4 skin = texture(color, vec2(p.x, eye.y + 16. + q.y * 2.) / art);
-    float lash = smoothstep(.3, .0, abs(q.y + q.x * q.x * .25 - lid));
-    c.rgb = mix(c.rgb, skin.rgb * mix(.94, .3, lash), inside);
+  vec3 n = normalize(vNormal), v = normalize(vView);
+  float facing = max(dot(n, v), 0.);
+  vec3 c = texture(color, vUv).rgb;
+  // Pálpebras.
+  if (blink > .01 && vRest.z > .15) {
+    vec2 eye = vec2(vRest.x < 0. ? -.0795 : .0815, 1.5405);
+    vec2 q = (vRest.xy - eye) / vec2(.037, .0165);
+    float edge = mix(1.2, -.7, blink) + q.x * q.x * .25;
+    float inside = smoothstep(1., .85, dot(q, q)) * smoothstep(edge - .1, edge + .1, q.y);
+    c = mix(c, mix(vec3(.93, .72, .61), vec3(.3, .17, .13), smoothstep(.3, .0, abs(q.y - edge))), inside);
   }
-  c.a *= smoothstep(1., .9, vUv.y);
-  if (c.a < .01) discard;
-  result = vec4(c.rgb * c.a, c.a);
+  // Acerto de cor: pele mais quente e ciano menos estourado.
+  c = mix(c, c * vec3(.91, .8, .72), smoothstep(.06, .2, c.r - c.b));
+  c = mix(c, c * .8, smoothstep(.15, .4, c.b - c.r));
+  c *= .93 + .14 * dot(n, normalize(vec3(.35, .5, .8)));
+  if (vFrame > .5) {
+    vec3 h = normalize(v + vec3(.3, .7, .6));
+    c = vec3(.045, .047, .055) + .55 * pow(max(dot(n, h), 0.), 40.);
+  }
+  // Contorno ciano, da luz de fundo.
+  c += vec3(.05, .5, .62) * pow(1. - facing, 3.5) * .55;
+  result = vec4(c, 1.);
 }`;
 
-const loadImage = (url: string) =>
-  new Promise<HTMLImageElement>((resolve, reject) => {
-    const image = new Image();
-    image.onload = () => resolve(image);
-    image.onerror = reject;
-    image.src = url;
-  });
+async function loadMesh() {
+  const response = await fetch(meshUrl);
+  if (!response.ok || !response.body) throw new Error("Falha ao baixar o personagem");
+  const data = await new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+  const [vertices, indices] = new Uint32Array(data, 0, 2);
+  return { data, vertices, indices };
+}
+
+async function loadTexture() {
+  const image = new Image();
+  image.src = textureUrl;
+  await image.decode();
+  return image;
+}
 
 export type PortraitPose = {
   /** Para onde olhar: -1 a 1 em cada eixo. */
   lookX: number;
   lookY: number;
+  /** Giro do corpo inteiro, em radianos. */
+  spin: number;
   /** -1 a 1. */
   breath: number;
   /** 0 = olhos abertos, 1 = fechados. */
   blink: number;
 };
 
-/** Personagem em relevo: a arte cobre uma malha deslocada pela profundidade. Sem biblioteca 3D. */
+/** Personagem 3D, desenhado direto em WebGL para não carregar uma biblioteca inteira. */
 export async function createPortrait(canvas: HTMLCanvasElement) {
-  const [color, relief] = await Promise.all([loadImage(colorUrl), loadImage(reliefUrl)]);
-  const gl = canvas.getContext("webgl2", { antialias: true, premultipliedAlpha: true });
+  const [mesh, image] = await Promise.all([loadMesh(), loadTexture()]);
+  const gl = canvas.getContext("webgl2", { antialias: true });
   if (!gl) throw new Error("WebGL2 indisponível");
 
   const program = gl.createProgram()!;
@@ -109,43 +123,31 @@ export async function createPortrait(canvas: HTMLCanvasElement) {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error("Falha ao montar o personagem");
   gl.useProgram(program);
 
-  const uv = new Float32Array((COLUMNS + 1) * (ROWS + 1) * 2);
-  const index = new Uint16Array(COLUMNS * ROWS * 6);
-  for (let y = 0, i = 0, k = 0; y <= ROWS; y++)
-    for (let x = 0; x <= COLUMNS; x++) {
-      uv[i++] = x / COLUMNS;
-      uv[i++] = y / ROWS;
-      if (x === COLUMNS || y === ROWS) continue;
-      const a = y * (COLUMNS + 1) + x;
-      const b = a + COLUMNS + 1;
-      index.set([a, b, a + 1, a + 1, b, b + 1], k);
-      k += 6;
-    }
+  // Arquivo: cabeçalho, posições, normais, coordenadas da textura e índices, em blocos seguidos.
+  const { data, vertices, indices } = mesh;
+  const indexStart = 8 + vertices * 16;
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, uv, gl.STATIC_DRAW);
+  gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(data, 8, vertices * 16), gl.STATIC_DRAW);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, index, gl.STATIC_DRAW);
-  const location = gl.getAttribLocation(program, "uv");
-  gl.enableVertexAttribArray(location);
-  gl.vertexAttribPointer(location, 2, gl.FLOAT, false, 0, 0);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(data, indexStart), gl.STATIC_DRAW);
+  for (const [name, size, type, normalized, stride, offset] of [
+    ["position", 4, gl.SHORT, false, 8, 0],
+    ["normal", 3, gl.BYTE, true, 4, vertices * 8],
+    ["uv", 2, gl.UNSIGNED_SHORT, true, 4, vertices * 12],
+  ] as const) {
+    const location = gl.getAttribLocation(program, name);
+    gl.enableVertexAttribArray(location);
+    gl.vertexAttribPointer(location, size, type, normalized, stride, offset);
+  }
+
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.enable(gl.DEPTH_TEST);
 
   const uniform = (name: string) => gl.getUniformLocation(program, name);
-  [color, relief].forEach((image, unit) => {
-    gl.activeTexture(gl.TEXTURE0 + unit);
-    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, unit ? gl.LINEAR : gl.LINEAR_MIPMAP_LINEAR);
-    if (!unit) gl.generateMipmap(gl.TEXTURE_2D);
-  });
-  gl.uniform1i(uniform("color"), 0);
-  gl.uniform1i(uniform("relief"), 1);
-  const at = { look: uniform("look"), breath: uniform("breath"), blink: uniform("blink"), fit: uniform("fit") };
-  gl.enable(gl.BLEND);
-  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-  gl.enable(gl.DEPTH_TEST);
-  gl.depthFunc(gl.LEQUAL);
+  const at = { look: uniform("look"), spin: uniform("spin"), breath: uniform("breath"), blink: uniform("blink"), fit: uniform("fit") };
 
   return {
     resize(width: number, height: number) {
@@ -153,22 +155,23 @@ export async function createPortrait(canvas: HTMLCanvasElement) {
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
       gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.uniform1f(at.fit, height / width);
+      gl.uniform2f(at.fit, (2 / VIEW.span) * (height / width), 2 / VIEW.span);
     },
-    render({ lookX, lookY, breath, blink }: PortraitPose) {
+    render({ lookX, lookY, spin, breath, blink }: PortraitPose) {
       gl.uniform2f(at.look, lookX, lookY);
+      gl.uniform1f(at.spin, spin);
       gl.uniform1f(at.breath, breath);
       gl.uniform1f(at.blink, blink);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.drawElements(gl.TRIANGLES, index.length, gl.UNSIGNED_SHORT, 0);
+      gl.drawElements(gl.TRIANGLES, indices, gl.UNSIGNED_SHORT, 0);
     },
     dispose: () => gl.getExtension("WEBGL_lose_context")?.loseContext(),
   };
 }
 
-const REST = { lookX: 0, lookY: 0, breath: 0, blink: 0 };
+const REST: PortraitPose = { lookX: 0, lookY: 0, spin: 0, breath: 0, blink: 0 };
 
-/** Liga o personagem à tela: segue o mouse ou o dedo, respira e pisca. Só desenha quando está visível. */
+/** Liga o personagem à tela: segue o mouse ou o dedo, respira, pisca e gira ao arrastar. Só desenha quando está visível. */
 export async function startPortrait(canvas: HTMLCanvasElement) {
   const portrait = await createPortrait(canvas);
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -177,13 +180,32 @@ export async function startPortrait(canvas: HTMLCanvasElement) {
   let y = 0;
   let frame = 0;
   let last = 0;
-  let nextBlink = 1800;
+  let nextBlink = performance.now() + 1800;
+  let spin = 0;
+  let speed = 0;
+  let grabbed: number | null = null;
+  let releasedAt = 0;
 
   const follow = (event: PointerEvent) => {
     const box = canvas.getBoundingClientRect();
     target.x = Math.max(-1, Math.min(1, (event.clientX - box.left - box.width / 2) / (window.innerWidth * 0.45)));
     target.y = Math.max(-1, Math.min(1, (event.clientY - box.top - box.height * 0.25) / (window.innerHeight * 0.55)));
     target.at = performance.now();
+  };
+  const grab = (event: PointerEvent) => {
+    grabbed = event.clientX;
+    speed = 0;
+  };
+  const drag = (event: PointerEvent) => {
+    if (grabbed === null) return;
+    speed = (event.clientX - grabbed) * 0.009;
+    spin += speed;
+    grabbed = event.clientX;
+  };
+  const release = () => {
+    if (grabbed === null) return;
+    grabbed = null;
+    releasedAt = performance.now();
   };
   const draw = (now: number) => {
     const step = Math.min(now - last, 60);
@@ -195,15 +217,21 @@ export async function startPortrait(canvas: HTMLCanvasElement) {
     const ease = 1 - Math.exp(-step / (idle ? 420 : 130));
     x += (goalX - x) * ease;
     y += (goalY - y) * ease;
+    if (grabbed === null) {
+      spin += speed;
+      speed *= Math.exp(-step / 260);
+      // Depois de solto, volta a ficar de frente pelo caminho mais curto.
+      if (now - releasedAt > 900) spin += (Math.round(spin / (Math.PI * 2)) * Math.PI * 2 - spin) * (1 - Math.exp(-step / 420));
+    }
     const closing = now - nextBlink;
     if (closing > 190) nextBlink = now + 2200 + Math.random() * 3200;
     const blink = closing > 0 && closing < 190 ? Math.sin((closing / 190) * Math.PI) : 0;
-    portrait.render({ lookX: x, lookY: y, breath: Math.sin(now / 900), blink });
+    portrait.render({ lookX: x, lookY: y, spin, breath: Math.sin(now / 900), blink });
     frame = requestAnimationFrame(draw);
   };
   const resize = new ResizeObserver(() => {
     portrait.resize(canvas.clientWidth, canvas.clientHeight);
-    portrait.render({ ...REST, lookX: x, lookY: y });
+    portrait.render({ ...REST, lookX: x, lookY: y, spin });
   });
   resize.observe(canvas);
   const visible = new IntersectionObserver(([entry]) => {
@@ -214,6 +242,10 @@ export async function startPortrait(canvas: HTMLCanvasElement) {
   if (!still) {
     window.addEventListener("pointermove", follow, { passive: true });
     window.addEventListener("pointerdown", follow, { passive: true });
+    canvas.addEventListener("pointerdown", grab);
+    window.addEventListener("pointermove", drag, { passive: true });
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
   }
   return () => {
     cancelAnimationFrame(frame);
@@ -221,6 +253,10 @@ export async function startPortrait(canvas: HTMLCanvasElement) {
     visible.disconnect();
     window.removeEventListener("pointermove", follow);
     window.removeEventListener("pointerdown", follow);
+    canvas.removeEventListener("pointerdown", grab);
+    window.removeEventListener("pointermove", drag);
+    window.removeEventListener("pointerup", release);
+    window.removeEventListener("pointercancel", release);
     portrait.dispose();
   };
 }
