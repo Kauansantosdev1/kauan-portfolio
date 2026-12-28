@@ -12,5 +12,8 @@ npm run preview  # testa a versão final
 ## Onde editar
 - Contatos e links: `src/data/site.ts`
 - Projetos: `src/data/projects.ts`. Hoje são 3 projetos conceito com mockups desenhados em código (`src/components/mockups/`). Para usar uma screenshot real, adicione `image`; para um site publicado, adicione `url` (o botão "Ver projeto" passa a abrir o link). Com a lista vazia, a seção mostra "Novos projetos estão chegando".
-- Vídeo/imagem do Hero: `src/assets/` (`hero.mp4`, `hero-mobile.mp4`, `hero-poster*.jpg`)
-- Depois de publicar: em `index.html`, troque `/og-image.jpg` pela URL completa da imagem.
+- Vídeo/imagem do Hero: `src/assets/` (`hero.mp4`, `hero-av1.mp4`, `hero-mobile.mp4`, `hero-poster*.jpg`)
+- Mensagem pronta do WhatsApp: `WHATSAPP_GREETING` em `src/data/site.ts`
+- Trocou de domínio? Atualize o endereço em `index.html`, `public/robots.txt` e `public/sitemap.xml`.
+
+O `npm run build` também grava o conteúdo da página em `dist/index.html` (`scripts/prerender.mjs`), para o Google e os visitantes receberem o texto sem esperar o JavaScript.

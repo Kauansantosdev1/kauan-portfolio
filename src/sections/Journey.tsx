@@ -14,7 +14,7 @@ const steps = [
   {
     number: "04",
     title: "Próximo nível",
-    text: "Construindo meu portfólio e buscando novos clientes.",
+    text: "Criando sites para empresas e profissionais.",
   },
 ] as const;
 

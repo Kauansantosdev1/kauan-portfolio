@@ -12,7 +12,7 @@ import { ArrowRight } from "lucide-react";
 import ButtonLink from "../components/ButtonLink";
 import HeroVideo from "../components/HeroVideo";
 import SnowCanvas, { type PointerRef } from "../components/SnowCanvas";
-import { SITE } from "../data/site";
+import { SITE, WHATSAPP_GREETING, whatsappLink } from "../data/site";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { cn } from "../utils/cn";
 
@@ -144,7 +144,7 @@ export default function Hero() {
               variants={item}
               className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-accent sm:text-xs sm:tracking-[0.28em]"
             >
-              DESENVOLVIMENTO WEB • TECNOLOGIA • EVOLUÇÃO
+              {SITE.tagline}
             </motion.p>
 
             <motion.h1
@@ -158,11 +158,11 @@ export default function Hero() {
               variants={item}
               className="mt-5 max-w-lg text-balance font-display text-2xl font-semibold leading-tight text-white sm:text-3xl lg:text-[2.1rem]"
             >
-              Transformando ideias em experiências digitais.
+              Sites modernos para empresas e profissionais.
             </motion.p>
 
             <motion.p variants={item} className="mt-5 max-w-md text-base leading-relaxed text-muted sm:text-lg">
-              Estou começando minha jornada na área de TI, criando, aprendendo e evoluindo a cada projeto.
+              Do design ao código, crio páginas que apresentam bem o seu trabalho e facilitam o contato com seus clientes.
             </motion.p>
 
             <motion.div variants={item} className="mt-9 flex flex-wrap gap-3">
@@ -170,7 +170,7 @@ export default function Hero() {
                 Ver meu trabalho
               </ButtonLink>
               <ButtonLink
-                href={SITE.whatsapp.url}
+                href={whatsappLink(WHATSAPP_GREETING)}
                 external
                 variant="ghost"
                 ariaLabel="Falar comigo pelo WhatsApp (abre em nova aba)"

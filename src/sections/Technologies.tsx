@@ -3,7 +3,7 @@ import SectionHeading from "../components/SectionHeading";
 
 const groups = [
   { title: "Base da web", items: ["HTML", "CSS", "JavaScript"] },
-  { title: "Evoluindo com", items: ["TypeScript", "React", "Tailwind CSS"] },
+  { title: "Interfaces", items: ["TypeScript", "React", "Tailwind CSS"] },
   { title: "Ferramentas", items: ["Git", "GitHub", "Node.js"] },
 ] as const;
 
@@ -12,8 +12,8 @@ export default function Technologies() {
     <section id="tecnologias" aria-labelledby="tecnologias-titulo" className="section-pad relative">
       <div className="container-page">
         <Reveal>
-          <SectionHeading id="tecnologias-titulo" title="Tecnologias que estou estudando">
-            <p>Estou estudando e desenvolvendo projetos utilizando diferentes tecnologias.</p>
+          <SectionHeading id="tecnologias-titulo" title="Tecnologias que uso nos projetos">
+            <p>As ferramentas com que crio sites modernos, e que continuo estudando.</p>
           </SectionHeading>
         </Reveal>
 

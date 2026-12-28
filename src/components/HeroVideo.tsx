@@ -3,6 +3,7 @@ import { useReducedMotion } from "framer-motion";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { cn } from "../utils/cn";
 import heroVideo from "../assets/hero.mp4";
+import heroVideoAv1 from "../assets/hero-av1.mp4";
 import heroVideoMobile from "../assets/hero-mobile.mp4";
 import heroPoster from "../assets/hero-poster.jpg";
 import heroPosterMobile from "../assets/hero-poster-mobile.jpg";
@@ -12,6 +13,9 @@ const FADE_MS = 800;
 
 /** O esquiador fica à direita; no corte vertical (celular/tablet) mantemos o foco nele. */
 const FRAMING = "object-cover object-[92%_50%] lg:object-[85%_50%]";
+
+/** React 18 só reconhece este atributo em minúsculas, que não existe nos tipos. */
+const HIGH_PRIORITY = { fetchpriority: "high" };
 
 type NetworkNavigator = Navigator & { connection?: { saveData?: boolean; effectiveType?: string } };
 
@@ -28,7 +32,7 @@ function hasConstrainedConnection(): boolean {
 /**
  * Visual principal do Hero: o vídeo do esquiador, com a imagem (poster) por baixo.
  *
- * - `hero.mp4` no desktop e `hero-mobile.mp4` no celular. Só a versão usada é baixada.
+ * - `hero-av1.mp4` no desktop (ou `hero.mp4`, sem suporte a AV1) e `hero-mobile.mp4` no celular. Só a versão usada é baixada.
  * - O poster carrega primeiro; o vídeo só é adicionado depois dele, para não disputar banda.
  * - autoplay + muted + loop + playsInline, sem controles.
  * - Se o vídeo não carregar, não tocar ou der erro, continua só o poster.
@@ -102,21 +106,25 @@ export default function HeroVideo() {
 
   return (
     <>
-      <img
-        ref={posterRef}
-        src={posterSrc}
-        alt=""
-        aria-hidden="true"
-        decoding="async"
-        onLoad={() => setPosterReady(true)}
-        onError={() => setPosterReady(true)}
-        className={cn("absolute inset-0 h-full w-full", FRAMING)}
-      />
+      {/* <picture>: o navegador escolhe o poster certo já no HTML, antes do JavaScript. */}
+      <picture>
+        <source media="(max-width: 767px)" srcSet={heroPosterMobile} />
+        <img
+          ref={posterRef}
+          src={heroPoster}
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          {...HIGH_PRIORITY}
+          onLoad={() => setPosterReady(true)}
+          onError={() => setPosterReady(true)}
+          className={cn("absolute inset-0 h-full w-full", FRAMING)}
+        />
+      </picture>
       {showVideo ? (
         <video
           key={isMobile ? "mobile" : "desktop"}
           ref={videoRef}
-          src={videoSrc}
           poster={posterSrc}
           autoPlay
           muted
@@ -130,14 +138,17 @@ export default function HeroVideo() {
           tabIndex={-1}
           onPlaying={() => setPlaying(true)}
           onTimeUpdate={handleTimeUpdate}
-          onError={() => setFailed(true)}
           style={{ transitionDuration: `${FADE_MS}ms` }}
           className={cn(
             "pointer-events-none absolute inset-0 h-full w-full transition-opacity ease-in-out",
             FRAMING,
             playing && !fadingOut ? "opacity-100" : "opacity-0",
           )}
-        />
+        >
+          {/* AV1 é ~40% menor; navegadores sem suporte usam o MP4 (H.264) de sempre. */}
+          {isMobile ? null : <source src={heroVideoAv1} type='video/mp4; codecs="av01.0.05M.10"' />}
+          <source src={videoSrc} type="video/mp4" onError={() => setFailed(true)} />
+        </video>
       ) : null}
     </>
   );

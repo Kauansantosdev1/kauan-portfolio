@@ -1,5 +1,8 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "../utils/cn";
+
+// No build (pré-renderização) não existe layout para medir.
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 type ScaledMockupProps = {
   children: ReactNode;
@@ -21,7 +24,7 @@ export default function ScaledMockup({ children, label, width = 960, height = 60
   const containerRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 

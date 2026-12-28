@@ -1,5 +1,5 @@
 import { Mail, MessageCircle } from "lucide-react";
-import { NAV_LINKS, SITE } from "../data/site";
+import { NAV_LINKS, SITE, WHATSAPP_GREETING, whatsappLink } from "../data/site";
 import { InstagramIcon } from "./icons";
 
 export default function Footer() {
@@ -50,7 +50,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href={SITE.whatsapp.url}
+                  href={whatsappLink(WHATSAPP_GREETING)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-accent"

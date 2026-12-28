@@ -1,14 +1,13 @@
-import { BookOpen, Code, Rocket } from "lucide-react";
+import { MessageCircle, Rocket, Smartphone } from "lucide-react";
 import Reveal from "../components/Reveal";
 import SectionHeading from "../components/SectionHeading";
 import SpotlightCard from "../components/SpotlightCard";
 import heroPoster from "../assets/hero-poster.jpg";
 
 const paragraphs = [
-  "Meu nome é Kauan Santos e estou começando agora minha jornada na área de Tecnologia da Informação.",
-  "Estou constantemente estudando, aprendendo novas tecnologias e colocando meus conhecimentos em prática através de projetos reais.",
-  "Atualmente estou começando a desenvolver sites para empresas e profissionais que querem melhorar sua presença na internet.",
-  "Meu objetivo é evoluir cada vez mais, criar projetos melhores e construir uma carreira sólida na área de tecnologia.",
+  "Sou Kauan Santos, desenvolvedor web. Crio sites para empresas e profissionais que querem melhorar sua presença na internet.",
+  "Você fala direto comigo, da primeira conversa até o site no ar.",
+  "Estou no início da minha carreira em tecnologia e sigo estudando para entregar projetos cada vez melhores.",
 ];
 
 export default function About() {
@@ -48,20 +47,20 @@ export default function About() {
 
           <Reveal delay={0.08}>
             <SpotlightCard className="h-full p-5 sm:p-6">
-              <BookOpen className="h-6 w-6 text-accent" aria-hidden="true" />
-              <h3 className="mt-4 font-display text-lg font-semibold">Aprendendo</h3>
+              <MessageCircle className="h-6 w-6 text-accent" aria-hidden="true" />
+              <h3 className="mt-4 font-display text-lg font-semibold">Contato direto</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                Estudo desenvolvimento web e novas tecnologias.
+                Você conversa com quem cria o seu site.
               </p>
             </SpotlightCard>
           </Reveal>
 
           <Reveal delay={0.16}>
             <SpotlightCard className="h-full p-5 sm:p-6">
-              <Code className="h-6 w-6 text-accent" aria-hidden="true" />
-              <h3 className="mt-4 font-display text-lg font-semibold">Praticando</h3>
+              <Smartphone className="h-6 w-6 text-accent" aria-hidden="true" />
+              <h3 className="mt-4 font-display text-lg font-semibold">Em qualquer tela</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                Coloco o que aprendo em projetos.
+                Páginas pensadas para celular e computador.
               </p>
             </SpotlightCard>
           </Reveal>
@@ -71,9 +70,9 @@ export default function About() {
               <div className="flex items-start gap-4">
                 <Rocket className="mt-0.5 h-6 w-6 shrink-0 text-accent" aria-hidden="true" />
                 <div>
-                  <h3 className="font-display text-lg font-semibold">Começando a atender clientes</h3>
+                  <h3 className="font-display text-lg font-semibold">Aberto a novos projetos</h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                    Desenvolvendo sites para empresas e profissionais que querem melhorar sua presença na internet.
+                    Tem uma ideia ou precisa de um site? Me conte o que você precisa.
                   </p>
                 </div>
               </div>

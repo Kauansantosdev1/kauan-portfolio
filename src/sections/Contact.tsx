@@ -3,7 +3,7 @@ import { Mail, MessageCircle, Send } from "lucide-react";
 import { InstagramIcon } from "../components/icons";
 import Reveal from "../components/Reveal";
 import SpotlightCard from "../components/SpotlightCard";
-import { SITE, whatsappLink } from "../data/site";
+import { SITE, WHATSAPP_GREETING, whatsappLink } from "../data/site";
 import { cn } from "../utils/cn";
 
 type FormValues = { name: string; email: string; company: string; message: string };
@@ -15,14 +15,16 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function validate(values: FormValues): FormErrors {
   const errors: FormErrors = {};
   if (!values.name.trim()) errors.name = "Informe seu nome.";
-  if (!EMAIL_PATTERN.test(values.email.trim())) errors.email = "Informe um e-mail válido, como nome@email.com.";
+  // O e-mail é opcional (a conversa segue pelo WhatsApp), mas, se vier, precisa ser válido.
+  if (values.email.trim() && !EMAIL_PATTERN.test(values.email.trim())) errors.email = "Informe um e-mail válido, como nome@email.com.";
   if (!values.message.trim()) errors.message = "Escreva uma mensagem.";
   return errors;
 }
 
 function buildMessage({ name, email, company, message }: FormValues): string {
   const who = company.trim() ? `${name.trim()} (${company.trim()})` : name.trim();
-  return `Olá, Kauan Santos! Meu nome é ${who}.\n\n${message.trim()}\n\nMeu e-mail: ${email.trim()}`;
+  const contact = email.trim() ? `\n\nMeu e-mail: ${email.trim()}` : "";
+  return `Olá, Kauan Santos! Meu nome é ${who}.\n\n${message.trim()}${contact}`;
 }
 
 const inputClass =
@@ -117,7 +119,7 @@ export default function Contact() {
               <li>
                 <SpotlightCard>
                   <a
-                    href={SITE.whatsapp.url}
+                    href={whatsappLink(WHATSAPP_GREETING)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-4 p-5"
@@ -168,7 +170,7 @@ export default function Contact() {
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label htmlFor="email" className="mb-2 block text-sm font-semibold">
-                  Email
+                  Email <span className="font-normal text-muted">(opcional)</span>
                 </label>
                 <input
                   id="email"
@@ -232,7 +234,7 @@ export default function Contact() {
               type="submit"
               className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-accent px-6 py-3 text-base font-semibold text-ink shadow-[0_0_32px_-8px_rgba(34,211,238,0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-soft active:scale-[0.98]"
             >
-              Enviar mensagem
+              Enviar pelo WhatsApp
               <Send className="h-4 w-4" aria-hidden="true" />
             </button>
 

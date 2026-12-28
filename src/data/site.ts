@@ -1,6 +1,6 @@
 export const SITE = {
   name: "Kauan Santos",
-  tagline: "Desenvolvimento Web • Tecnologia • Evolução",
+  tagline: "Criação de sites • Landing pages • Portfólios",
   email: "kauansantosdevl@gmail.com",
   instagram: {
     handle: "@kauanzinps",
@@ -20,6 +20,9 @@ export const NAV_LINKS = [
   { label: "Projetos", href: "#projetos" },
   { label: "Contato", href: "#contato" },
 ] as const;
+
+/** Mensagem que já vem escrita quando alguém clica para falar no WhatsApp. */
+export const WHATSAPP_GREETING = "Olá, Kauan! Vi seu portfólio e quero conversar sobre um site.";
 
 /** Monta o link do WhatsApp com uma mensagem já preenchida. */
 export function whatsappLink(message: string): string {
