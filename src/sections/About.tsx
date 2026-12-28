@@ -2,7 +2,7 @@ import { MessageCircle, Rocket, Smartphone } from "lucide-react";
 import Reveal from "../components/Reveal";
 import SectionHeading from "../components/SectionHeading";
 import SpotlightCard from "../components/SpotlightCard";
-import heroPoster from "../assets/hero-poster.jpg";
+import portrait from "../components/avatar/kauan-lado.webp";
 
 const paragraphs = [
   "Sou Kauan Santos, desenvolvedor web. Crio sites para empresas e profissionais que querem melhorar sua presença na internet.",
@@ -29,17 +29,17 @@ export default function About() {
 
         <div className="grid grid-cols-2 gap-4">
           <Reveal className="col-span-2">
-            <div className="relative h-56 overflow-hidden rounded-2xl border border-white/10 sm:h-64">
+            <div className="relative h-56 overflow-hidden [overflow:clip] rounded-2xl border border-white/10 bg-[radial-gradient(ellipse_55%_90%_at_72%_60%,#0f6f86,#0a3442_45%,#06151b_80%)] sm:h-72">
               <img
-                src={heroPoster}
+                src={portrait}
                 alt=""
-                aria-hidden="true"
+                width={1000}
+                height={900}
                 loading="lazy"
                 decoding="async"
-                className="absolute inset-0 h-full w-full object-cover object-[75%_50%]"
+                className="absolute -bottom-6 -right-10 h-[112%] w-auto max-w-none sm:right-0"
               />
-              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-transparent" />
-              <p className="absolute bottom-5 left-5 right-5 font-display text-2xl font-semibold leading-tight sm:text-3xl">
+              <p className="absolute bottom-5 left-5 max-w-[9ch] font-display text-2xl font-semibold leading-tight sm:bottom-7 sm:left-7 sm:text-4xl">
                 Evoluindo a cada projeto.
               </p>
             </div>

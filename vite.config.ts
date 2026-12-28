@@ -16,6 +16,8 @@ export default defineConfig({
         `${demo}/escritorio/index.html`,
         `${demo}/publicacoes/index.html`,
         `${demo}/contato/index.html`,
+        'projetos/varandal-marcenaria/index.html',
+        'projetos/fivem-optimizer/index.html',
       ],
     },
   },

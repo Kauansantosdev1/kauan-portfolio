@@ -1,8 +1,5 @@
 export type ProjectKind = "Projeto conceito" | "Demonstração" | "Estudo de interface";
 
-/** Qual mockup desenhado em código representa o projeto (usado enquanto não há screenshot real). */
-export type MockupKey = "app" | "landing";
-
 export type Project = {
   id: string;
   title: string;
@@ -13,10 +10,8 @@ export type Project = {
   tags: string[];
   /** Pontos de foco do projeto (aparecem em "Detalhes"). */
   focus: string[];
-  /** Mockup desenhado em código. Ignorado quando `image` existe. */
-  mockup?: MockupKey;
-  /** Screenshot real do projeto (opcional). Coloque o arquivo em src/assets e importe aqui. */
-  image?: string;
+  /** Imagem de capa (1600×1000), em public/projetos. */
+  image: string;
   /** Link do projeto no ar (opcional). Se existir, "Ver projeto" abre esse link em nova aba. */
   url?: string;
   /** Link do repositório no GitHub (opcional). */
@@ -25,12 +20,7 @@ export type Project = {
 
 /**
  * Os três projetos abaixo são conceitos e demonstrações. Nenhum é trabalho de cliente.
- *
- * Quando um projeto tiver screenshot ou site publicado, basta adicionar `image` e/ou `url`
- * (o Quintela Vasques Advogados é um site navegável deste próprio repositório: src/demos/advocacia):
- *
- * import capa from "../assets/advocacia.jpg";
- * { ...projeto, image: capa, url: "https://..." }
+ * Cada um é um site navegável deste próprio repositório: src/demos/ (código) e projetos/ (páginas).
  */
 export const projects: Project[] = [
   {
@@ -51,20 +41,22 @@ export const projects: Project[] = [
     category: "Aplicação Web",
     kind: "Estudo de interface",
     description:
-      "Interface conceitual para uma ferramenta focada em otimização, personalização e configuração do FiveM.",
-    tags: ["React", "TypeScript", "UI/UX"],
-    focus: ["Otimização", "Personalização", "Configuração"],
-    mockup: "app",
+      "Painel para montar um perfil de gráficos, mira e teclas do FiveM, com prévia ao vivo em uma rua desenhada em código e os comandos prontos para copiar.",
+    tags: ["React", "TypeScript", "SVG"],
+    focus: ["Prévia ao vivo", "Personalização", "Configuração"],
+    image: "/projetos/fivem-optimizer/capa.jpg",
+    url: "/projetos/fivem-optimizer/",
   },
   {
-    id: "business-landing-page",
-    title: "Business Landing Page",
+    id: "varandal-marcenaria",
+    title: "Varandal Marcenaria",
     category: "Landing Page",
-    kind: "Demonstração",
+    kind: "Projeto conceito",
     description:
-      "Landing page criada como demonstração para empresas que buscam uma presença digital moderna e profissional.",
-    tags: ["React", "Tailwind", "Framer Motion"],
-    focus: ["Presença digital moderna", "Visual profissional"],
-    mockup: "landing",
+      "Landing page para uma marcenaria fictícia, em que o visitante desenha o próprio armário em escala e pede o orçamento com ele.",
+    tags: ["React", "TypeScript", "Tailwind"],
+    focus: ["Geração de pedidos", "Desenhador interativo", "Visual profissional"],
+    image: "/projetos/varandal-marcenaria/capa.jpg",
+    url: "/projetos/varandal-marcenaria/",
   },
 ];

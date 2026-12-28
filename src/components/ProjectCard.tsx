@@ -16,7 +16,7 @@ type ProjectCardProps = {
 };
 
 /**
- * Card grande de projeto: mockup em destaque + informações.
+ * Card grande de projeto: capa em destaque + informações.
  * Hover (só com mouse): sobe 4px, imagem com zoom leve, overlay escuro com botão "Visualizar"
  * e borda com glow ciano discreto. Com "reduzir movimento", não há zoom nem elevação.
  */

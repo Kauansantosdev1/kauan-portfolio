@@ -1,0 +1,72 @@
+@config "./tailwind.config.ts";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-[1.0625rem] leading-[1.65] text-body antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-bold text-ink;
+  }
+
+  :focus-visible {
+    outline: 3px solid #1b45c4;
+    outline-offset: 3px;
+  }
+
+  .on-blue :focus-visible {
+    outline-color: #fff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[84rem] px-5 sm:px-10;
+  }
+
+  .title {
+    @apply text-[2rem] leading-[1.08] tracking-[-0.025em] sm:text-[3rem];
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center rounded-[3px] bg-chalk text-center px-7 py-3 font-semibold text-white transition-colors hover:bg-chalk-dark;
+  }
+
+  .field {
+    @apply w-full rounded-[3px] border border-[#7C8698] bg-white px-4 py-3 text-base text-ink;
+  }
+
+  .choice {
+    @apply flex min-h-11 cursor-pointer items-center justify-center rounded-[3px] border border-[#7C8698] px-4 text-[0.9375rem] font-medium text-ink;
+  }
+
+  input:checked + .choice {
+    @apply border-chalk bg-chalk text-white;
+  }
+
+  input:focus-visible + .choice {
+    outline: 3px solid #1b45c4;
+    outline-offset: 3px;
+  }
+
+  input[type="range"] {
+    @apply h-11 w-full cursor-pointer;
+    accent-color: #1b45c4;
+  }
+}

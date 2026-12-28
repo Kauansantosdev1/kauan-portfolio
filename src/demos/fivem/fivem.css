@@ -1,0 +1,57 @@
+@config "./tailwind.config.ts";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-concrete font-sans text-base leading-normal text-body antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-bold text-asphalt;
+  }
+
+  :focus-visible {
+    outline: 3px solid #26282b;
+    outline-offset: 2px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: #f7b500;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center rounded-md bg-sign px-5 py-2 text-center font-semibold text-asphalt transition-colors hover:bg-sign-dark;
+  }
+
+  .field {
+    @apply min-h-11 w-full rounded-md border border-[#7E8486] bg-white px-3 text-base text-asphalt;
+  }
+
+  .segment {
+    @apply flex min-h-11 cursor-pointer items-center justify-center rounded-md px-1 text-center text-[0.9375rem] font-medium leading-tight text-asphalt;
+  }
+
+  input:checked + .segment {
+    @apply bg-asphalt text-white;
+  }
+
+  input:focus-visible + .segment {
+    outline: 3px solid #26282b;
+    outline-offset: 2px;
+  }
+
+  input[type="range"] {
+    @apply h-11 w-full cursor-pointer;
+    accent-color: #26282b;
+  }
+}
