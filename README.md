@@ -12,7 +12,7 @@ npm run preview  # testa a versão final
 ## Onde editar
 - Contatos e links: `src/data/site.ts`
 - Projetos: `src/data/projects.ts`. Hoje são 3 projetos conceito: o Quintela Vasques Advogados é um site navegável (`src/demos/advocacia/`, páginas em `projetos/advocacia-premium/`) e os outros dois usam mockups desenhados em código (`src/components/mockups/`). Para usar uma screenshot real, adicione `image`; para um site publicado, adicione `url` (o botão "Ver projeto" passa a abrir o link). Com a lista vazia, a seção mostra "Novos projetos estão chegando".
-- Vídeo/imagem do Hero: `src/assets/` (`hero.mp4`, `hero-av1.mp4`, `hero-mobile.mp4`, `hero-poster*.jpg`)
+- Personagem 3D do topo: `src/components/avatar/`. `kauan-malha.bin` é o modelo (com os óculos), `kauan-textura.webp` as cores e `kauan.webp` a imagem parada que aparece antes de o 3D carregar.
 - Mensagem pronta do WhatsApp: `WHATSAPP_GREETING` em `src/data/site.ts`
 - Trocou de domínio? Atualize o endereço em `index.html`, `public/robots.txt`, `public/sitemap.xml` e nas páginas de `projetos/`.
 

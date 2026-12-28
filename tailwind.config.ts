@@ -18,20 +18,6 @@ export default {
         display: ['"Bricolage Grotesque"', "ui-sans-serif", "system-ui", "sans-serif"],
         sans: ["Manrope", "ui-sans-serif", "system-ui", "sans-serif"],
       },
-      keyframes: {
-        camera: {
-          "0%": { transform: "scale(1.02) translate3d(0, 0, 0)" },
-          "100%": { transform: "scale(1.08) translate3d(-1%, 0.5%, 0)" },
-        },
-        cue: {
-          "0%": { transform: "translateY(-100%)" },
-          "100%": { transform: "translateY(200%)" },
-        },
-      },
-      animation: {
-        camera: "camera 24s ease-in-out infinite alternate",
-        cue: "cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite",
-      },
     },
   },
   plugins: [],

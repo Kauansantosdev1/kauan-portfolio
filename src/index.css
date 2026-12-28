@@ -62,11 +62,3 @@
     will-change: transform;
   }
 }
-
-/* Vídeo de fundo: nunca mostrar controles nem o botão de "play" do Safari (modo de baixa energia). */
-video::-webkit-media-controls,
-video::-webkit-media-controls-start-button,
-video::-webkit-media-controls-panel {
-  display: none !important;
-  -webkit-appearance: none;
-}
