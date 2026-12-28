@@ -27,7 +27,7 @@ export type Project = {
  * Os três projetos abaixo são conceitos e demonstrações. Nenhum é trabalho de cliente.
  *
  * Quando um projeto tiver screenshot ou site publicado, basta adicionar `image` e/ou `url`
- * (o Advocacia Premium é um site navegável deste próprio repositório: src/demos/advocacia):
+ * (o Quintela Vasques Advogados é um site navegável deste próprio repositório: src/demos/advocacia):
  *
  * import capa from "../assets/advocacia.jpg";
  * { ...projeto, image: capa, url: "https://..." }
@@ -35,11 +35,11 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "advocacia-premium",
-    title: "Advocacia Premium",
+    title: "Quintela Vasques Advogados",
     category: "Site Institucional",
     kind: "Projeto conceito",
     description:
-      "Site conceito navegável para um escritório de advocacia fictício. O visitante escolhe a sua situação, vê os documentos que precisa separar e segue para o contato.",
+      "Site institucional completo para um escritório de advocacia fictício, com áreas de atuação, equipe, publicações e contato em cinco páginas navegáveis.",
     tags: ["React", "TypeScript", "Tailwind"],
     focus: ["Credibilidade", "Apresentação dos serviços", "Geração de contatos"],
     image: "/projetos/advocacia-premium/capa.jpg",

@@ -6,19 +6,17 @@ export default {
   theme: {
     extend: {
       colors: {
-        navy: { DEFAULT: "#12203F", soft: "#1D2F57" },
-        manila: { DEFAULT: "#E3C588", dark: "#C9A45C", light: "#F1DFB8" },
-        mist: "#EEF1F6",
-        slate: "#4E5A73",
+        ink: "#24282B",
+        body: "#53595E",
+        line: "#D5D8DA",
+        fog: "#F1F2F3",
+        /* Vermelho rubi: a cor do Direito no Brasil. */
+        ruby: { DEFAULT: "#7A1528", dark: "#5C0E1D" },
       },
       fontFamily: {
-        display: ["Faustina", "Georgia", "serif"],
-        sans: ['"Instrument Sans"', "system-ui", "sans-serif"],
+        display: ['"STIX Two Text"', "Georgia", "serif"],
+        sans: ['"Public Sans"', "system-ui", "sans-serif"],
       },
-      keyframes: {
-        sheet: { from: { transform: "translateY(18px)" }, to: { transform: "translateY(0)" } },
-      },
-      animation: { sheet: "sheet 260ms cubic-bezier(0.22, 1, 0.36, 1)" },
     },
   },
   plugins: [],

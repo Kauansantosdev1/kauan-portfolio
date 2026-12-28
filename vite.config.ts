@@ -14,6 +14,7 @@ export default defineConfig({
         `${demo}/index.html`,
         `${demo}/areas/index.html`,
         `${demo}/escritorio/index.html`,
+        `${demo}/publicacoes/index.html`,
         `${demo}/contato/index.html`,
       ],
     },

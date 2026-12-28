@@ -5,62 +5,51 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-mist font-sans text-navy antialiased;
+    @apply bg-white font-sans text-[1.0625rem] leading-[1.7] text-body antialiased;
   }
 
   h1,
   h2,
   h3 {
-    @apply font-display font-semibold;
-    text-wrap: balance;
+    @apply font-display font-normal text-ink;
   }
 
   :focus-visible {
-    outline: 3px solid #2f6fed;
-    outline-offset: 3px;
+    outline: 2px solid #7a1528;
+    outline-offset: 4px;
   }
 
   .on-dark :focus-visible {
-    outline-color: #f1dfb8;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-      animation: none !important;
-      transition: none !important;
-    }
+    outline-color: #fff;
   }
 }
 
 @layer components {
   .wrap {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+    @apply mx-auto w-full max-w-[76rem] px-5 sm:px-10;
+  }
+
+  .title-page {
+    @apply text-[2.25rem] leading-[1.15] sm:text-[3.25rem];
+  }
+
+  .title-section {
+    @apply text-[1.75rem] leading-[1.2] sm:text-[2.25rem];
+  }
+
+  .link {
+    @apply font-medium text-ruby underline decoration-ruby/40 underline-offset-[6px] hover:decoration-ruby;
   }
 
   .btn {
-    @apply inline-flex min-h-12 items-center justify-center rounded px-6 py-3 text-base font-semibold transition-colors;
-  }
-
-  .btn-navy {
-    @apply bg-navy text-white hover:bg-navy-soft;
-  }
-
-  .btn-manila {
-    @apply bg-manila text-navy hover:bg-manila-light;
+    @apply inline-flex min-h-12 items-center justify-center bg-ruby px-7 py-3 font-medium text-white hover:bg-ruby-dark;
   }
 
   .field {
-    @apply w-full rounded border border-slate/60 bg-white px-4 py-3 text-base text-navy;
+    @apply w-full border border-[#858C91] bg-white px-4 py-3 text-base text-ink;
   }
 }
